@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 288" width="1280" height="288" role="img" aria-labelledby="title">
+  <title id="title">App Forge by Scyens · Android, iOS, Backend</title>
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2=".5">
+      <stop stop-color="#0e1422"/><stop offset="1" stop-color="#101d2d"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#134e72" stop-opacity=".74"/><stop offset="1" stop-color="#142638" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="face" x1=".1" y1="0" x2=".7" y2="1">
+      <stop stop-color="#254d68"/><stop offset="1" stop-color="#102238"/>
+    </linearGradient>
+    <linearGradient id="amber" x1=".2" y1="0" x2=".9" y2=".9">
+      <stop stop-color="#ffd78b"/><stop offset=".62" stop-color="#ff9a56"/><stop offset="1" stop-color="#f86f43"/>
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.15" fill="#96c9e0" opacity=".28"/>
+    </pattern>
+    <linearGradient id="fade"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".6" stop-color="#fff"/></linearGradient>
+    <mask id="grid"><rect x="424" width="856" height="288" fill="url(#fade)"/></mask>
+    <g id="server" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M-80 0v18l80 39 80-39V0L0 38Z" fill="#112036" stroke="#5987a7"/>
+      <path d="M0-39 80 0 0 39-80 0Z" fill="url(#face)" stroke="#92cbde"/>
+      <path d="m-67 14 14 7" stroke="#ffad68" stroke-width="3" stroke-linecap="round"/>
+      <path d="m41 26 24-12" stroke="#699ebb" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="1280" height="288" rx="20" fill="url(#ink)"/>
+  <ellipse cx="926" cy="142" rx="465" ry="255" fill="url(#light)"/>
+  <rect width="1280" height="288" rx="20" fill="url(#dots)" mask="url(#grid)"/>
+  <g font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <path fill="url(#amber)" d="M63 66 74 46h7L70 66Zm13 0 11-20h7L83 66Z"/>
+    <text x="109" y="64" fill="#c3d0e0" font-size="21" font-weight="700" letter-spacing="5.2">SCYENS</text>
+    <text x="57" y="170" fill="#f6f9ff" font-size="105" font-weight="700" letter-spacing="-4.6">App Forge</text>
+    <g font-size="28" fill="#c2d4e5" font-weight="500">
+      <text x="65" y="239">Android</text><text x="213" y="239">iOS</text><text x="315" y="239">Backend</text>
+    </g>
+    <path stroke="#ffad68" stroke-width="2.6" d="m189 216-9 26m114-26-9 26"/>
+  </g>
+  <g fill="none" stroke="#689bb8" stroke-width="1.8">
+    <path d="M585 146h10q14 0 24-10l39-39q9-9 22-9h63m68 79h154l44-44h42M790 93h47l34 34h54l67-67h129"/>
+    <path d="M599 224h46l19-19h114m7 30h73l37-37h182m36-41h48l26 26h63" stroke-dasharray="5 7"/>
+    <path d="M1139 115h45l19-19h77M846 0v27l37 37h36M911 288v-33l28-28h32" opacity=".65"/>
+    <circle cx="585" cy="146" r="5"/><circle cx="1125" cy="60" r="5"/><circle cx="598" cy="224" r="4"/>
+  </g>
+  <g transform="translate(1070 120)">
+    <use xlink:href="#server" y="44"/><use xlink:href="#server" y="10"/><use xlink:href="#server" y="-24"/>
+    <path fill="none" stroke="#bcdef0" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" d="m-16-30-15 7 15 7m32-14 15 7-15 7M8-36-8-10"/>
+  </g>
+  <g transform="translate(749 142) rotate(-14)" stroke-linejoin="round">
+    <rect x="-67" y="-111" width="143" height="234" rx="25" fill="#091a2d" stroke="#538cb1" stroke-width="2"/>
+    <rect x="-74" y="-117" width="143" height="234" rx="25" fill="url(#face)" stroke="#aed4e8" stroke-width="2.4"/>
+    <rect x="-64" y="-107" width="123" height="214" rx="18" fill="#0e1d2f" stroke="#52819e"/>
+    <path stroke="#537f9b" stroke-width="6" stroke-linecap="round" d="M-18-95h31"/>
+    <g fill="#a8d9eb">
+      <rect x="-47" y="-76" width="63" height="6" rx="3"/>
+      <rect x="-47" y="26" width="15" height="15" rx="4"/>
+      <rect x="-47" y="51" width="15" height="15" rx="4" opacity=".5"/>
+    </g>
+    <rect x="-48" y="-57" width="91" height="67" rx="10" fill="#203f55"/>
+    <path d="m-46-4 23-21 17 13 19-23 28 27v8q0 8-8 8h-71q-8 0-8-8Z" fill="#326683"/>
+    <circle cx="-25" cy="-40" r="7" fill="url(#amber)"/>
+    <path stroke="#6594ae" stroke-width="5" stroke-linecap="round" d="M-21 30h59m-59 9h33m-33 16h59m-59 9h33"/>
+    <path stroke="#b4d7eb" stroke-width="4" stroke-linecap="round" d="M-20 96h35"/>
+  </g>
+  <g transform="translate(911 151)">
+    <path d="m-102 18 43 0 25-25h82l19-19h19" fill="none" stroke="#ffa260" stroke-width="3"/>
+    <circle cx="-102" cy="18" r="6" fill="#ffd78b"/><circle cx="86" cy="-26" r="6" fill="#ffd78b"/>
+    <circle cy="-7" r="44" fill="#0c1d32" stroke="#f5ab76" stroke-width="1.4"/>
+    <circle cy="-7" r="36" fill="url(#amber)"/>
+    <path d="m-15-7 10 10 21-22" fill="none" stroke="#142334" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+</svg>

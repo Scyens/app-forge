@@ -1,0 +1,35 @@
+name: Signaler un bug
+description: Décrire un comportement reproductible dans un script, un guide ou un modèle.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Pour une faille, utilisez le [formulaire privé](https://github.com/Scyens/app-forge/security/advisories/new).
+        Retirez les secrets et les données personnelles avant de publier.
+  - type: input
+    id: version
+    attributes:
+      label: Version ou commit d’App Forge
+      placeholder: v1.0.1
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Système, version de Python et outil utilisé
+      placeholder: Windows 11, Python 3.13, chantier.py
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Étapes de reproduction
+      description: Utilisez des données fictives et des chemins anonymisés.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Résultat attendu et résultat observé
+    validations:
+      required: true
