@@ -61,7 +61,10 @@ def attends(condition, secondes=8):
 
 
 def environnement(g):
-    code, sortie = g.lance('doctor.py', '--pile', 'python', '--json')
+    # Sous Windows, un service lancé par le diagnostic (ex. ADB) peut garder
+    # son dossier courant ouvert au-delà de la durée de cet autotest.
+    dossier = Path.home() if os.name == 'nt' else g.d
+    code, sortie = g.lance('doctor.py', '--pile', 'python', '--json', cwd=dossier)
     g.verifie('doctor : relevé', code in (0, 1) and '"outils"' in sortie, sortie)
     code, sortie = g.lance('doctor.py', '--attendre', '10000')
     g.verifie('doctor : attente', code == 0, sortie)
@@ -319,8 +322,11 @@ def main():
     with tempfile.TemporaryDirectory(prefix='app-forge-') as t, ThreadPoolExecutor(4) as ensemble:
         groupes = list(ensemble.map(lambda n: joue(n, Path(os.path.realpath(t))), noms))
     for g in groupes: print(f'{g.nom}\n' + '\n'.join(g.lignes))
-    n, mauvais = sum(len(g.lignes) for g in groupes), sum('ÉCHEC' in x for g in groupes for x in g.lignes)
-    print(f'\n{n - mauvais} contrôles sur {n} en {time.time() - debut:.0f} s. ' + ('Tout marche.' if not mauvais else f'{mauvais} ÉCHEC(S).'))
+    lignes = [x for g in groupes for x in g.lignes]
+    absents = sum(x.startswith('  absent') for x in lignes)
+    n, mauvais = len(lignes) - absents, sum(x.startswith('  ÉCHEC') for x in lignes)
+    print(f'\nBilan en {time.time() - debut:.0f} s. Réussites : {n - mauvais}/{n}. '
+          f'Échecs : {mauvais}. Vérifications indisponibles : {absents}.')
     return 1 if mauvais else 0
 
 
