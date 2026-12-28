@@ -143,12 +143,15 @@ def registre(g):
 
 
 def surveillance(g):
-    depart = time.time()
-
+    # Déclencher la panne au deuxième relevé, même si Python démarre lentement.
     class H(BaseHTTPRequestHandler):
+        releves = 0
+
         def do_GET(self):
-            t = time.time() - depart; corps = b'nouveau' if t > 2 else b'ancien'
-            self.send_response(502 if 1 < t < 2 else 200); self.send_header('Content-Length', str(len(corps))); self.end_headers(); self.wfile.write(corps)
+            if self.path == '/a': H.releves += 1
+            corps = b'nouveau' if H.releves >= 3 else b'ancien'
+            self.send_response(502 if H.releves == 2 else 200)
+            self.send_header('Content-Length', str(len(corps))); self.end_headers(); self.wfile.write(corps)
 
         def log_message(self, *a): pass
     s, port = serveur(H); u = f'http://127.0.0.1:{port}'

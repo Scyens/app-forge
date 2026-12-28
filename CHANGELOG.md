@@ -1,5 +1,11 @@
 # Historique des versions
 
+## [1.0.2](https://github.com/Scyens/app-forge/releases/tag/v1.0.2) · 28 décembre 2026
+
+### Autotest de surveillance
+
+Sur une machine chargée, la coupure simulée pouvait se terminer avant le premier relevé du moniteur. Le serveur local de l’autotest déclenche maintenant la coupure au deuxième relevé et le rétablissement au troisième. Seul le scénario de test change. L’outil de surveillance des déploiements conserve le même comportement.
+
 ## [1.0.1](https://github.com/Scyens/app-forge/releases/tag/v1.0.1) · 28 décembre 2026
 
 ### Correction sous Windows
