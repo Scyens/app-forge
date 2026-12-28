@@ -71,8 +71,10 @@ def main():
         if code != 0:
             print(fin(sortie) + "\nÀ EXAMINER : l'essai échoue déjà sur le code intact, rien à prouver."); return 3
         a.delai = min(a.delai, max(30, 10 * (time.time() - depart)))
-    secours = Path(tempfile.mkstemp(prefix='mutation-', suffix='-' + fichier.name)[1])
-    secours.write_bytes(origine)
+    # Fermer la sauvegarde avant de la supprimer, y compris sous Windows.
+    with tempfile.NamedTemporaryFile(prefix='mutation-', suffix='-' + fichier.name, delete=False) as copie:
+        copie.write(origine)
+        secours = Path(copie.name)
 
     def interrompu(*_): raise KeyboardInterrupt
     signal.signal(signal.SIGTERM, interrompu)
